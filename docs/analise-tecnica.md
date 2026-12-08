@@ -12,7 +12,7 @@ Problema identificado
 
 Durante a inicialização do SEToolkit, foi apresentada a seguinte mensagem:
 
-Can't pickle local object 'show_banner.<locals>.pull_version'
+<code>Can't pickle local object 'show_banner.&lt;locals&gt;.pull_version'</code>
 
 Para investigar o problema, foi realizada uma análise do código-fonte da ferramenta. No arquivo setcore.py, foi localizada a função show_banner(), que contém uma função interna chamada pull_version(). Também foi identificado que essa função é utilizada como destino de um processo criado por meio de multiprocessing.Process(). O erro provavelmente está relacionado ao mecanismo de serialização do Python, chamado Pickle. Esse mecanismo permite que determinados objetos sejam preparados para serem utilizados em processos separados. Entretanto, funções definidas dentro de outras funções, como pull_version(), apresentam limitações nesse processo de serialização.
 
